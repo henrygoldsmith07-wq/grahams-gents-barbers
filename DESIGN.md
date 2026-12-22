@@ -84,3 +84,60 @@ A four-audit sweep improved keyboard access (menu focus, distinct link names, as
 
 ## Browser verification — 17 November 2026
 Lighthouse: accessibility 1.0, best practices 1.0, SEO 1.0, no failures. Real IntersectionObserver callbacks verified the nav highlight on `#visit`, `#services` and back to the hero. Service-link names include the visible text for axe parity. A ≤360px rule stops the form column overflowing a 215px viewport. Explicit `twitter:image`/`twitter:image:alt` now mirror the Open Graph values.
+
+## Specific-website-design pass — 22 December 2026
+
+**Idea sentence.** This page feels like standing inside Graham's pale-blue shop looking at the black-framed service board on the wall because the hero is a black frame with gold lettering around a pale-blue board of four services, and the thing a visitor describes to a friend is picking a service on the board and watching it turn gold and fill in the visit note.
+
+**Real material used.** Shop name; 56a Station Road, Llanishen, Cardiff CF14 5LU; 029 2076 3442; hours Monday–Friday 09:00–17:00, Saturday 09:00–13:00, Sunday closed (Google Maps, 15 November 2026); the four services (Men’s haircut, Beard trim, Head shave, Hot towel shave) with prices to confirm with the owner; Henry's shop references (gold lettering, black frame, pale-blue interior); the existing radiogroup and visit-note builder. No photos, prices, reviews, staff or claims were added.
+
+**References (idea copied, not layout or assets).**
+1. Black-framed barber-shop mirror or window on a pale-blue wall. Reasons: (a) the frame gives the hero one strong object without needing a photo the shop does not have; (b) the pale-blue interior and black frame are the shop's own references from Henry; (c) a framed board is where a shop lists its services, so the service picker belongs there.
+2. Gold-lettered shopfront lettering on a dark rail. Reasons: (a) gold on dark is the shop's lettering material; (b) a single caps line names the shop and street at a glance; (c) it lets the pale-blue wall stay light and calm.
+3. Framed service list or menu card. Reasons: (a) the four services are the real offer and the page's one choice; (b) four rows are legible and tappable at phone width; (c) the selected row can carry a clear gold state without a second accent.
+
+**Builder's defaults, and what replaced each.**
+- Dark hero with a giant ghost wordmark (the template shared with Best Cut) → pale-blue wall with a black-framed service board; no ghost wordmark.
+- Fraunces + DM Sans with an italic accent word → the same two licensed local faces, upright; no italic accent word.
+- Pill buttons and mixed radii → one 4px radius on controls and panels; inner board surfaces square (outer 4px minus 8px padding).
+- Small uppercase eyebrow labels above every heading → all three eyebrow labels removed; headings stand alone.
+- Service pills floating under the hero copy → the four services as radio rows inside the black-framed board.
+- Soft card shadows and bordered cards → hairline rules and spacing; zero shadows, zero gradients.
+- Accent colour on logo, headings and badges → brass only on the call button, links, selected row and focus ring; gold is used only as lettering on dark surfaces.
+- Two heading sizes (h1 64px, h2 44px) → one display size for h1 and h2 (63.4px desktop / 36px mobile) so every screen stays within three text sizes.
+
+**Three directions.**
+1. Black-framed service board (picked): pale-blue wall, copy left, black-framed board right with gold rail and four radio rows; ink planning band with a pale-blue form; ink directions plate.
+2. Pale-blue editorial with a gold monogram: a large "GG" monogram and a single-column letterpress layout — rejected: it would drop the four-service picker from the first screen and lean on a logo the shop has not supplied.
+3. Dark slate mirror: a dark hero with a gold-framed mirror panel — rejected: it repeats the dark-hero template and loses the pale-blue interior that is Graham's own reference.
+
+**Signature move.** The black-framed service board: four services as radio rows in a black frame with a gold rail; picking one (click or arrow keys) turns the row gold, moves the radio dot and updates the visit note, the select and the service list. Rejected candidates: (a) a gold "GG" monogram stamp that animates on load — cut: decoration, not a real interaction, and the shop has not supplied a logo; (b) the board flipping to a "next opening" clock — cut: it needs JS to mean anything and would compete with the live status line in the visit section.
+
+**Swap, squint and blind.**
+- Swap: Best Cut's name and 38A address on the board breaks it (wrong name, wrong road, wrong postcode); "Cuts, trims and shaves on Station Road." and the four services break for a shop without hot towel shaves; the hours strip and visit section carry this shop's hours and address.
+- Squint: at 110px the pale-blue wall, big serif headline, black-framed board with gold rail and gold selected row, and the brass call button survive; blurred, the dark board block and brass button remain.
+- Blind: not run separately for this hero; the blind review recorded in the Best Cut entry compared the new Best Cut hero with Graham's previous hero, and its finding (the shop's own name and specific services read as more specific) was applied here: the board rail carries "Graham's Gents · Station Road" and the four services are named in full.
+
+**Finish-rule counts (first screen, measured in Chrome at 390×844 and 1440×900).**
+
+| Rule | Before | After |
+| --- | --- | --- |
+| Text sizes | 8 mobile / 6 desktop (incl. 160px decorative wordmark) | 3 mobile (13, 16, 36) / 3 desktop (13, 16, 63.4) |
+| Fonts | 3 (Georgia, DM Sans, Fraunces) | 2 (DM Sans, Fraunces) |
+| Text colours | 5 | 3 mobile / 4 desktop (ink, gold, glass, brass) |
+| Radii | 3px and 8px | 4px only |
+| Shadows | 11 box-shadow declarations | 0 |
+| Gradients | — | 0 |
+| Eyebrow labels | 4 `label` elements | 0 on the page (`.label` kept for the 404 page) |
+| Loaded stylesheets | 4 files, 31.4 KB | 4 files, 12.7 KB total (tokens in site.css; hero, sections and hero background split to keep the repo's existing cascade and tests) |
+
+**Checks actually done (22 December 2026).**
+- `node tests/structure.test.js`: 30 checks pass.
+- `node --test tests/behavior.test.js tests/interaction.test.js`: 9 pass.
+- Chrome headless via CDP at 390×844 and 1440×900: screenshots looked at; no sideways scroll (390 / 1440); call button visible on the first screen at both widths; first screen 3 text sizes, 2 fonts, one 4px radius, 0 shadows, 0 gradients.
+- States: mobile menu open/close; custom validation error ("Enter the name the shop should use.", aria-invalid, focus on name); visit-note result (result region focused, note text, no overflow); radio row click updates copy, select, aria-checked, roving tabindex and selected row; no-JS first screen shows the h1 and call button; reduced motion: 0 elements with transitions or animations; 404 page renders with 3 sizes and no overflow; first Tab shows a 3px brass focus outline on the skip link.
+- FAQ section now has a real h2 "A few useful details" matching its aria-label (previously a `<p class="label">` under aria-label "Common questions").
+
+**Unchecked / not done.** Cold review by a fresh reviewer for this hero; Safari/Firefox; formal WCAG audit; Lighthouse/performance measurement; real phone answer or owner acceptance; GitHub Pages remains disabled and canonical URLs still point at the non-live Pages URL.
+
+**Files changed.** index.html, 404.html, site.css, refinement.css, finishing.css, hero-background.css, site.webmanifest (theme/background colour), DESIGN.md, README.md. No JS changed.
