@@ -141,3 +141,25 @@ Lighthouse: accessibility 1.0, best practices 1.0, SEO 1.0, no failures. Real In
 **Unchecked / not done.** Cold review by a fresh reviewer for this hero; Safari/Firefox; formal WCAG audit; Lighthouse/performance measurement; real phone answer or owner acceptance; GitHub Pages remains disabled and canonical URLs still point at the non-live Pages URL.
 
 **Files changed.** index.html, 404.html, site.css, refinement.css, finishing.css, hero-background.css, site.webmanifest (theme/background colour), DESIGN.md, README.md. No JS changed.
+
+## Share card refresh — 26 December 2026
+
+The 22 December design pass changed the page but not the social share image: `og-image.png` was still the earlier dark card (`#15181d` background, `#e0b94b` left bar, "CARDIFF WEBSITE" eyebrow, bold sans title) and `assets/share-source.html` was an even older light layout (`#f5f7f6`, `#253537`, `#e1eaeb`) that no longer reproduced the image. Both were rebuilt from the page's own tokens and copy.
+
+**Idea sentence.** A share card is the hero at card size: pale-blue wall, the shop's name in Fraunces, the h1 line, the address, phone and listed hours, beside the black-framed service board with Men’s haircut selected in gold.
+
+**Signature move.** The black-framed service board (ink frame, gold rail, glass rows, gold selected row with a 4px radio ring) — the same element that carries the hero, so a shared link looks like the page it opens.
+
+**What was copied from where.** Tokens and component rules from `site.css`, `refinement.css` and `finishing.css`; copy from `index.html` (hero label, h1, address, phone, ribbon hours, board rail, service names) and `experience.js` (the selected-service line); fonts from the repo's own `assets/dm-sans.woff2` and `assets/fraunces.woff2`. No new facts, prices, claims or third-party assets.
+
+**Rejected directions.** (1) Keeping the dark card and only swapping its colours — it would still be a different composition from the page. (2) A photo-led card — the repo has no licensed shop photography, and stock photos would imply the premises. (3) A text-only card — it would drop the one element that makes the page recognisable.
+
+**Swap and squint tests.** Swap test: replacing the name and address with another barber's would leave the board and the "Cuts, trims and shaves on Station Road." line, which are specific to this shop's page; the card is not a generic template. Squint test: at card size the pale-blue field, the dark board and the gold selected row survive; the label and hours are secondary. Blind test: not run with a fresh reviewer (unchecked).
+
+**Unslop / taste audit.** No coloured left borders (the old gold bar is gone), no gradients, no shadows, one 4px radius, two local faces, plain copy from the page. The card repeats "56a Station Road" in the hero label and the address line — kept because both are the page's own wording; flagged as a two-way-door choice.
+
+**Checks actually done (26 December 2026).** `node tests/structure.test.js`: 31 checks pass (new check: share source carries the five site tokens and none of the stale ones; rendered PNG is 1200×630, 8-bit non-interlaced, dominant colour `#e4edf1`). `node --test tests/behavior.test.js tests/interaction.test.js`: 9 pass. Rendered with Chrome headless at 1200×630 and looked at; pixel sample: `#e4edf1` 76.0%, `#f3f8fa` 10.4%, `#1d292c` 8.2%, `#d6c49c` 2.7%. Before: old card dominant `#15181d` 93.7% with `#e0b94b` 1.4%.
+
+**Unchecked / not done.** Fresh-reviewer blind test; Safari/Firefox rendering of the card; real social-platform preview fetch (no deployment); owner acceptance.
+
+**Files changed.** `assets/share-source.html`, `og-image.png`, `tests/structure.test.js`, `README.md`, `DESIGN.md`. No page HTML, CSS or JS changed.
