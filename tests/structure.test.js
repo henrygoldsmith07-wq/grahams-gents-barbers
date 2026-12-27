@@ -273,4 +273,52 @@ check('interactive guards survive refactors', () => {
   }
 });
 
+check('share image source and rendered card use the current site palette', () => {
+  const share = read('assets/share-source.html');
+  for (const token of ['#e4edf1', '#1d292c', '#d6c49c', '#7a5a16', '#f3f8fa']) {
+    assert.ok(share.toLowerCase().includes(token), 'share source missing site token ' + token);
+  }
+  for (const stale of ['#15181d', '#e0b94b', '#f5f7f6', '#253537', '#e1eaeb', 'CARDIFF WEBSITE']) {
+    assert.ok(!share.toLowerCase().includes(stale.toLowerCase()), 'share source keeps stale token ' + stale);
+  }
+  assert.ok(share.includes('56a Station Road') && share.includes('029 2076 3442'));
+  assert.ok(share.includes('Graham’s Gents') && share.includes('Cuts, trims and shaves on Station Road.'));
+  const png = fs.readFileSync(path.join(root, 'og-image.png'));
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  let off = 8, ihdr = null; const idat = [];
+  while (off < png.length) {
+    const len = png.readUInt32BE(off), type = png.toString('ascii', off + 4, off + 8);
+    if (type === 'IHDR') ihdr = { w: png.readUInt32BE(off + 8), h: png.readUInt32BE(off + 12), depth: png[off + 16], color: png[off + 17], interlace: png[off + 20] };
+    if (type === 'IDAT') idat.push(png.subarray(off + 8, off + 8 + len));
+    off += 12 + len;
+  }
+  assert.equal(ihdr.depth, 8);
+  assert.equal(ihdr.interlace, 0);
+  const bpp = ihdr.color === 6 ? 4 : ihdr.color === 2 ? 3 : 0;
+  assert.ok(bpp > 0, 'unsupported PNG colour type ' + ihdr.color);
+  const raw = require('node:zlib').inflateSync(Buffer.concat(idat));
+  const stride = ihdr.w * bpp, out = Buffer.alloc(ihdr.h * stride);
+  for (let y = 0; y < ihdr.h; y++) {
+    const f = raw[y * (stride + 1)];
+    for (let x = 0; x < stride; x++) {
+      const v = raw[y * (stride + 1) + 1 + x];
+      const a = x >= bpp ? out[y * stride + x - bpp] : 0;
+      const b = y > 0 ? out[(y - 1) * stride + x] : 0;
+      const c = x >= bpp && y > 0 ? out[(y - 1) * stride + x - bpp] : 0;
+      let p;
+      if (f === 0) p = v; else if (f === 1) p = v + a; else if (f === 2) p = v + b; else if (f === 3) p = v + ((a + b) >> 1);
+      else { const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c); p = v + (pa <= pb && pa <= pc ? a : pb <= pc ? b : c); }
+      out[y * stride + x] = p & 255;
+    }
+  }
+  const counts = new Map();
+  for (let i = 0; i < ihdr.w * ihdr.h; i++) {
+    const key = (out[i * bpp] << 16) | (out[i * bpp + 1] << 8) | out[i * bpp + 2];
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  const dominant = [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  assert.equal('#' + dominant.toString(16).padStart(6, '0'), '#e4edf1');
+});
+
 if (!process.exitCode) console.log('\n' + passed + ' checks passed');
