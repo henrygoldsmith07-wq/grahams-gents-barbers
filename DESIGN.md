@@ -163,3 +163,13 @@ The 22 December design pass changed the page but not the social share image: `og
 **Unchecked / not done.** Fresh-reviewer blind test; Safari/Firefox rendering of the card; real social-platform preview fetch (no deployment); owner acceptance.
 
 **Files changed.** `assets/share-source.html`, `og-image.png`, `tests/structure.test.js`, `README.md`, `DESIGN.md`. No page HTML, CSS or JS changed.
+
+## Mobile menu runtime coverage and legacy listener removal — 27 December 2026
+
+**Workaround audit (26 December standing check).** Reviewed every legacy-browser branch in the code. Only `direction.js` had an explicit one: `if(mq.addEventListener)…else mq.addListener(…)`. The page already depends on `replaceChildren` (Chrome 86 / Safari 14 / Firefox 78), optional chaining (Chrome 80 / Safari 13.1 / Firefox 74) and `hourCycle` (Chrome 73 / Safari 13 / Firefox 58); `MediaQueryList.addEventListener` is Chrome 84 / Safari 14 / Firefox 69 — older than the floor set by `replaceChildren` — so the `addListener` fallback was unreachable and was removed. The clipboard `execCommand` fallback, `<noscript>`, the `IntersectionObserver` guard and the Safari/iOS CSS prefixes stay: each still does something a supported browser needs.
+
+**New tests.** `tests/navigation.test.js` runs `direction.js` against a small DOM stub: open/close, Escape focus restore, Escape while closed, outside click, toggle click not treated as outside, nav-link focus handoff to the section (`tabindex="-1"`, `preventScroll`), phone link closing without moving focus, breakpoint close, and the absence of the legacy listener. 10 tests.
+
+**Checks.** `node tests/structure.test.js`: 32 checks pass. `node --test tests/behavior.test.js tests/interaction.test.js tests/navigation.test.js`: 19 pass. Before (HEAD `f32181e`): the new structure check failed (`not ok - no legacy MediaQueryList listener fallback remains`) and the legacy-listener test failed.
+
+**Files changed.** `direction.js`, `tests/structure.test.js`, `tests/navigation.test.js`, `README.md`, `DESIGN.md`. No page copy or layout changed.

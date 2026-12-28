@@ -259,6 +259,12 @@ check('removed legacy modules are not referenced', () => {
 
 // Source-level guards for behaviour the static markup checks cannot see. These catch
 // accidental deletion of a guard, though they are not a substitute for a runtime test.
+check('no legacy MediaQueryList listener fallback remains', () => {
+  const dir = read('direction.js');
+  assert.ok(dir.includes("matchMedia('(min-width:801px)').addEventListener('change'"), 'nav breakpoint listener missing');
+  assert.ok(!dir.includes('addListener'), 'legacy MediaQueryList.addListener fallback present');
+});
+
 check('interactive guards survive refactors', () => {
   const guards = [
     ['app.js', "#website').value", 'honeypot short-circuit'],
