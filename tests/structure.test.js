@@ -205,11 +205,17 @@ check('validation hour tables agree with structured data and copy', () => {
   assert.deepEqual(windows, [['09:00', '17:00'], ['09:00', '13:00']]);
 });
 
-check('service links have distinct accessible names', () => {
-  const labels = [...html.matchAll(/data-service="[^"]+" aria-label="([^"]+)"/g)].map(m => m[1]);
-  assert.equal(labels.length, 4);
-  assert.equal(new Set(labels).size, 4);
-  assert.equal([...html.matchAll(/<a href="#plan"[^>]*>Ask about this<\/a>/g)].length, 4);
+check('service rows are whole-row links with distinct names and big numerals', () => {
+  const rows = [...html.matchAll(/<a class="service-row" href="#plan" data-service="([^"]+)" aria-label="([^"]+)">([\s\S]*?)<\/a>/g)];
+  assert.equal(rows.length, 4);
+  assert.equal(new Set(rows.map(r => r[2])).size, 4);
+  assert.deepEqual(rows.map(r => r[1]), ['Men’s haircut', 'Beard trim', 'Head shave', 'Hot towel shave']);
+  rows.forEach(([, name, label, inner], i) => {
+    assert.ok(label.includes(name), 'label must include the visible service name: ' + name);
+    assert.ok(inner.includes('<h3>' + name + '</h3>'), 'row must show the service as a heading: ' + name);
+    assert.ok(inner.includes('<span class="service-num" aria-hidden="true">0' + (i + 1) + '</span>'), 'row ' + (i + 1) + ' needs its numeral');
+    assert.ok(inner.includes('<span class="service-go" aria-hidden="true">Ask about this →</span>'));
+  });
 });
 
 check('copy feedback is outside the result live region', () => {
@@ -259,6 +265,14 @@ check('removed legacy modules are not referenced', () => {
 
 // Source-level guards for behaviour the static markup checks cannot see. These catch
 // accidental deletion of a guard, though they are not a substitute for a runtime test.
+check('stylesheets keep balanced braces', () => {
+  const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(m => m[1]);
+  for (const file of sheets) {
+    const css = read(file);
+    assert.equal((css.match(/{/g) || []).length, (css.match(/}/g) || []).length, file + ' has unbalanced braces');
+  }
+});
+
 check('no legacy MediaQueryList listener fallback remains', () => {
   const dir = read('direction.js');
   assert.ok(dir.includes("matchMedia('(min-width:801px)').addEventListener('change'"), 'nav breakpoint listener missing');

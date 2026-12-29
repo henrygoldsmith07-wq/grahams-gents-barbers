@@ -173,3 +173,20 @@ The 22 December design pass changed the page but not the social share image: `og
 **Checks.** `node tests/structure.test.js`: 32 checks pass. `node --test tests/behavior.test.js tests/interaction.test.js tests/navigation.test.js`: 19 pass. Before (HEAD `f32181e`): the new structure check failed (`not ok - no legacy MediaQueryList listener fallback remains`) and the legacy-listener test failed.
 
 **Files changed.** `direction.js`, `tests/structure.test.js`, `tests/navigation.test.js`, `README.md`, `DESIGN.md`. No page copy or layout changed.
+
+## Beautiful-UI pass — 29 December 2026
+
+**Design bar check (Henry, 29 Dec).** One visual anchor per screen: the black-framed service board (hero) and the numbered service rows (services). One accent colour per screen: brass `#7a5a16` on the pale-blue wall, gold `#d6c49c` on the ink band. Real materials and soft shadows: SVG paper grain on the wall; a `--shadow` token on the board and the directions plate; a deep drop shadow plus a light top edge on the form card. Big numerals: 01–04 on the services. One idea per screen: hero = the board, services = the numbered list, visit = the live open/closed line.
+
+**What changed.**
+- Services list (`index.html`, `finishing.css`): `li` rows became `a.service-row` whole-row links with a decorative numeral (`service-num`, Fraunces 32px brass), the name as `h3` (Fraunces 20px) and a `service-go` cue ("Ask about this →", 13px brass, nowrap). Selected row: soft `rgba(214,196,156,.34)` wash (the 3px brass left bar — unslop rule 1 — is gone); hover: `rgba(29,41,44,.05)`.
+- Shadows: new `--shadow` token (`site.css`); applied to `.service-board` (`refinement.css`) and `.map-art`; the form card also gets `inset 0 1px 0 rgba(255,255,255,.9)` (dark-mode rule 8: thin light top edge).
+- Material: `body` gets a 4%-opacity `feTurbulence` SVG grain data URI (no third-party request; CSP `img-src 'self' data:` already allows it).
+- `#visit-status` is `display:block` Fraunces clamp(24px, 5.5vw, 30px) — the live "Listed open until 5pm" line is now the visit screen's anchor.
+- `.inline-error` uses a full 1px brass border + 4px radius instead of a coloured left border (unslop rule 1).
+- Tests: the service-links check now asserts the numbered whole-row links; new check "stylesheets keep balanced braces" (caught a missing `}` during this pass — the one real bug in the first attempt).
+
+**Screens at 390px (Chrome CDP, 390×844, dsf 2).** Hero: unchanged copy, the board now carries a soft shadow and the wall a faint grain. Services: 01–04 in gold Fraunces, the selected Men’s haircut row washed gold. Visit: "Listed open until 5pm" set at 24px display size. No horizontal overflow (`scrollWidth 390`).
+**Checks:** 33 structure checks pass; 19 runtime tests pass; `git diff --check` clean.
+**Unchecked:** Safari/Firefox; a fresh-reviewer blind test; Lighthouse re-run.
+**Files changed:** `index.html`, `finishing.css`, `site.css`, `refinement.css`, `tests/structure.test.js`, `README.md`, `DESIGN.md`.
