@@ -38,11 +38,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 
 /* Visit: address, live status and a black-framed directions plate */
 .visit{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
-.live-visit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:20px 0 24px;padding:14px 18px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--glass)}
-.live-visit strong{font-weight:600}
-#visit-status{display:block;font:500 clamp(24px,5.5vw,30px)/1.1 var(--display);letter-spacing:-.02em}
-.live-visit small{font-size:var(--size-small);color:var(--ink)}
-.live-visit a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.live-visit{margin:20px 0 24px;padding-top:18px;border-top:1px solid var(--rule)}
+#visit-status{display:block;font:600 clamp(30px,7.6vw,44px)/1.04 var(--display);letter-spacing:-.03em}
+.live-visit small{display:block;margin-top:8px;font-size:var(--size-small);color:var(--ink)}
 .address{font-style:normal;font-weight:500;margin-bottom:12px}
 .visit p{margin-bottom:12px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
