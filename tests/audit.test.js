@@ -66,5 +66,15 @@ check('body text tokens clear AA 4.5:1', () => {
   assert(r >= 4.5, 'ink on base is ' + r.toFixed(2) + ':1');
 });
 
+check('no copy promises a service the site does not have', () => {
+  const bad = [];
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(root, page), 'utf8');
+    const claims = html.match(/\b(book online|book now|online booking|pay online|reserve now|instant confirmation)\b/gi);
+    if (claims) bad.push(page + ': ' + claims.join(', '));
+  }
+  assert(bad.length === 0, bad.join(', '));
+});
+
 console.log(total + ' checks, ' + failures + ' failed');
 process.exit(failures ? 1 : 0);
