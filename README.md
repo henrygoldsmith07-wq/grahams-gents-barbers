@@ -100,3 +100,12 @@ Rebuilt `assets/share-source.html` and re-rendered `og-image.png` (1200×630) in
 
 ## Mobile menu runtime tests — 27 December 2026
 Added `tests/navigation.test.js`, a dependency-free DOM harness that runs `direction.js`: opening and closing the menu, Escape returning focus to the toggle, the outside-click close, the phone link closing without moving focus, nav links handing focus to their section, and the desktop breakpoint closing the menu. Removed the `MediaQueryList.addListener` branch from `direction.js`: the page already requires `replaceChildren` (Chrome 86 / Safari 14 / Firefox 78) and `MediaQueryList.addEventListener` landed earlier (Chrome 84 / Safari 14 / Firefox 69), so no browser that can run the page reaches that branch. The contract suite adds a guard that the fallback stays gone. 32 structure checks and 19 runtime tests pass (`node tests/structure.test.js`; `node --test tests/*.test.js`). No page copy, layout, business facts, hosting or indexing changed.
+
+## Beautiful-UI pass — 29 December 2026
+Design pass against the fleet design bar (one strong visual anchor per screen, one accent colour per screen, real materials and soft shadows, big numerals, one idea per screen) plus the unslop rules 1–5, the taste rules and the dark-mode rules:
+- Services: every row is now one whole-row link — big Fraunces numeral (01–04), the service name in Fraunces, and an "Ask about this →" cue; the selected row is a soft gold wash instead of a 3px left bar (unslop rule 1) with a hover tint (rule 8). The structure check was updated with the markup.
+- Soft shadows: a shared `--shadow` token on the service board and the directions plate; the visit-note form gets a deep soft shadow and a 1px light top edge (dark-mode rule 8).
+- Material: a 4% SVG paper grain on the pale-blue wall.
+- Live status: `#visit-status` is a display line (Fraunces, clamp 24–30px) so the open/closed state reads at a glance.
+- `.inline-error` lost its coloured left bar and gained a rounded brass outline.
+- Checks: 33 structure checks (new: balanced CSS braces) and 19 runtime tests pass; the 390px render has no horizontal overflow. Before/after phone screenshots taken in Chrome via CDP (390×844, dsf 2).

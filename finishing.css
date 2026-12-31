@@ -3,12 +3,16 @@
 .section-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px 48px;align-items:end;margin-bottom:32px}
 .section-head h2{max-width:16ch}
 .section-head p{color:var(--ink);max-width:46ch}
-.services{list-style:none;margin:0;padding:0}
-.services li{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding:18px 0;border-bottom:1px solid var(--rule)}
-.services li:first-child{border-top:1px solid var(--rule)}
-.services li.service-selected::before{content:"";position:absolute;left:-12px;top:14px;bottom:14px;width:3px;background:var(--brass)}
-.services li.service-selected a{font-weight:700;text-decoration-thickness:2px}
-.services a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.services{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.services li{border-bottom:1px solid var(--rule)}
+.service-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 16px;min-height:76px;padding:14px 10px;color:var(--ink);text-decoration:none;border-radius:var(--radius);transition:background-color .16s ease}
+.service-row h3{font:500 20px/1.25 var(--display);letter-spacing:-.01em}
+.service-num{font:500 32px/1 var(--display);letter-spacing:-.02em;color:var(--brass);font-variant-numeric:tabular-nums}
+.service-go{font-size:var(--size-small);font-weight:500;color:var(--brass);white-space:nowrap}
+.service-row:hover{background:rgba(29,41,44,.05)}
+.service-row:hover .service-go{text-decoration:underline;text-underline-offset:4px}
+.services li.service-selected .service-row{background:rgba(214,196,156,.34)}
+.services li.service-selected .service-num{color:var(--ink)}
 
 /* Planning: a pale-blue form on the black band */
 .planning{background:var(--ink);color:var(--base);padding-block:var(--section-gap)}
@@ -17,7 +21,7 @@
 .planning-copy p{color:var(--base);margin-top:16px;max-width:44ch}
 .planning-copy a{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;color:var(--gold);font-weight:500;font-size:var(--size-body)}
 .planning-copy a:hover{color:var(--base)}
-.planning form{background:var(--glass);color:var(--ink);border:1px solid var(--gold);border-radius:var(--radius);padding:32px}
+.planning form{background:var(--glass);color:var(--ink);border:1px solid var(--gold);border-radius:var(--radius);padding:32px;box-shadow:0 24px 48px -24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.9)}
 .form-intro{color:var(--ink);margin-bottom:24px;max-width:56ch}
 .field{margin-bottom:20px}
 .field label{display:block;font:500 var(--size-small)/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
@@ -34,14 +38,13 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 
 /* Visit: address, live status and a black-framed directions plate */
 .visit{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:start}
-.live-visit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:20px 0 24px;padding:14px 18px;border:1px solid var(--rule);border-radius:var(--radius);background:var(--glass)}
-.live-visit strong{font-weight:600}
-.live-visit small{font-size:var(--size-small);color:var(--ink)}
-.live-visit a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.live-visit{margin:20px 0 24px;padding-top:18px;border-top:1px solid var(--rule)}
+#visit-status{display:block;font:600 clamp(30px,7.6vw,44px)/1.04 var(--display);letter-spacing:-.03em}
+.live-visit small{display:block;margin-top:8px;font-size:var(--size-small);color:var(--ink)}
 .address{font-style:normal;font-weight:500;margin-bottom:12px}
 .visit p{margin-bottom:12px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
-.map-art{background:var(--ink);border:1px solid var(--gold);border-radius:var(--radius);padding:28px}
+.map-art{background:var(--ink);border:1px solid var(--gold);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
 .map-art a{display:block;color:var(--gold);text-decoration:none}
 .map-art strong{display:block;font:600 var(--size-display)/1.04 var(--display);letter-spacing:-.035em;color:var(--gold);margin-bottom:12px}
 .map-art span{display:block;color:var(--base);margin-bottom:6px}
